@@ -1,0 +1,605 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>עמית טובי | טיוטת עיצוב</title>
+<meta name="theme-color" content="#0F0E0D">
+<link rel="preload" href="fonts/frank-300.woff" as="font" type="font/woff" crossorigin>
+<link rel="preload" href="fonts/heebo-var.woff" as="font" type="font/woff" crossorigin>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<style>
+@font-face{font-family:"Frank V4";src:url(fonts/frank-300.woff) format("woff");font-weight:300;font-display:swap}
+@font-face{font-family:"Frank V4";src:url(fonts/frank-500.woff) format("woff");font-weight:500;font-display:swap}
+@font-face{font-family:"Frank V4";src:url(fonts/frank-900.woff) format("woff");font-weight:900;font-display:swap}
+@font-face{font-family:"Heebo V4";src:url(fonts/heebo-var.woff) format("woff");font-weight:300 800;font-display:swap}
+@font-face{font-family:"Mono V4";src:url(fonts/mono-400.woff) format("woff");font-weight:400;font-display:swap}
+
+:root{
+  --ink:#0F0E0D; --char:#191715; --char-2:#24211E;
+  --ivory:#F3EFE7; --ivory-2:#E9E3D8; --stone:#CFC6B7; --rule:rgba(15,14,13,.14); --rule-d:rgba(243,239,231,.14);
+  --text:#1B1917; --text-2:#5A534B; --text-d:#E9E3D8; --text-d2:#A69D91;
+  --brass:#A9854D; --brass-l:#C9A86E; --crimson:#A3201B;
+  --serif:"Frank V4","Frank Ruhl Libre",Georgia,serif;
+  --sans:"Heebo V4","Heebo",system-ui,sans-serif;
+  --mono:"Mono V4","Liberation Mono",monospace;
+  --pad:clamp(22px,5.5vw,72px); --wrap:1240px;
+  --ease:cubic-bezier(.2,.7,.1,1);
+}
+*{box-sizing:border-box}
+html,body{overflow-x:hidden;overflow-x:clip}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--ivory);color:var(--text);font:300 17.5px/1.75 var(--sans)}
+img{max-width:100%;display:block}
+a{color:inherit}
+.sr-only{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+:focus-visible{outline:2px solid var(--brass);outline-offset:4px}
+body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:90;opacity:.14;mix-blend-mode:overlay;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+
+.wrap{max-width:var(--wrap);margin:0 auto;padding:0 var(--pad)}
+.dark{background:var(--ink);color:var(--text-d)}
+.eyebrow{display:flex;align-items:center;gap:14px;font:500 12.5px/1 var(--sans);letter-spacing:.22em;color:var(--brass);margin:0 0 26px}
+.eyebrow::before{content:"";width:34px;height:1px;background:currentColor}
+.dark .eyebrow{color:var(--brass-l)}
+h1,h2,h3{margin:0;font-weight:300}
+.display{font:300 clamp(46px,11vw,118px)/1.02 var(--serif);letter-spacing:-.012em}
+.display b{font-weight:900}
+.title{font:300 clamp(36px,7.6vw,78px)/1.06 var(--serif);letter-spacing:-.008em}
+.title b{font-weight:900}
+.lead{font:300 clamp(17.5px,2.1vw,21px)/1.75 var(--sans);color:var(--text-2);max-width:33em}
+.dark .lead{color:var(--text-d2)}
+.num{font-family:var(--serif);font-feature-settings:"tnum" 1,"lnum" 1}
+
+/* line reveal for headlines */
+.reveal-lines .ln{display:block;overflow:hidden;padding-bottom:.06em;margin-bottom:-.06em}
+.reveal-lines .ln>span{display:inline-block;transition:transform 1.25s var(--ease),opacity 1.25s var(--ease);transition-delay:calc(var(--i,0)*.12s)}
+.js .reveal-lines:not(.in) .ln>span{transform:translateY(105%);opacity:0}
+/* generic fade-up */
+.js [data-up]{opacity:0;transform:translateY(22px);transition:opacity 1.1s var(--ease),transform 1.1s var(--ease);transition-delay:var(--d,0s)}
+.js [data-up].in,.js .in [data-up]{opacity:1;transform:none}
+/* rules that draw */
+.rule{height:1px;background:var(--rule);transform-origin:right;transition:transform 1.4s var(--ease) var(--d,0s)}
+.dark .rule{background:var(--rule-d)}
+.js .rule:not(.in){transform:scaleX(0)}
+
+/* buttons */
+.ctas{display:flex;flex-wrap:wrap;gap:16px 30px;align-items:center;margin-top:36px}
+.btn{display:inline-flex;align-items:center;gap:14px;text-decoration:none;font:500 16px/1 var(--sans);letter-spacing:.02em;padding:19px 28px;background:var(--ivory);color:var(--ink);border-radius:2px;transition:background .35s,color .35s}
+.btn .arr{transition:transform .35s var(--ease)}
+.btn:hover{background:var(--brass-l)}.btn:hover .arr{transform:translateX(-6px)}
+.btn.solid{background:var(--ink);color:var(--ivory)}.btn.solid:hover{background:var(--crimson)}
+.tlink{font:500 16px/1 var(--sans);text-decoration:none;padding-bottom:8px;background:linear-gradient(currentColor,currentColor) right bottom/100% 1px no-repeat;transition:background-size .5s var(--ease)}
+.tlink:hover{background-size:0% 1px;background-position:left bottom}
+
+/* ===== header ===== */
+.top{position:fixed;inset:0 0 auto;z-index:60;transition:background .4s,backdrop-filter .4s;color:var(--text-d)}
+.top.scrolled{background:rgba(15,14,13,.82);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.top.light{color:var(--text)}.top.light.scrolled{background:rgba(243,239,231,.86)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;height:72px;gap:20px}
+.brand{font:900 21px/1 var(--serif);text-decoration:none;display:flex;gap:10px;align-items:center;white-space:nowrap}
+.brand i{width:7px;height:7px;background:var(--crimson);border-radius:50%}
+.nav{display:none;gap:30px;font:400 15px var(--sans)}
+.nav a{text-decoration:none;opacity:.78;transition:opacity .25s}.nav a:hover{opacity:1}
+.draft{font:400 11px/1 var(--mono);letter-spacing:.08em;opacity:.6;white-space:nowrap}
+.menu-btn{background:none;border:0;color:inherit;font:400 15px var(--sans);display:flex;gap:10px;align-items:center;cursor:pointer;padding:8px 0}
+.menu-btn span{width:22px;height:9px;border-top:1px solid currentColor;border-bottom:1px solid currentColor}
+.sheet{position:fixed;inset:0;z-index:80;background:var(--ink);color:var(--ivory);padding:100px var(--pad) 40px;display:none;flex-direction:column;overflow:auto}
+.sheet.open{display:flex}
+.sheet a{font:300 clamp(32px,8vw,52px)/1.4 var(--serif);text-decoration:none;border-bottom:1px solid var(--rule-d);padding:6px 0}
+.sheet-close{position:absolute;top:24px;inset-inline-start:var(--pad);background:none;border:0;color:var(--ivory);font:400 15px var(--sans);cursor:pointer}
+
+/* ===== hero ===== */
+.hero{position:relative;padding:118px 0 70px;overflow:hidden}
+.hero::before{content:"";position:absolute;inset:0;background:radial-gradient(70% 55% at 20% 40%,rgba(163,32,27,.16),transparent 70%);pointer-events:none}
+.hero .wrap{position:relative;display:grid;gap:52px}
+.hero .display{color:var(--ivory)}
+.hero-sub{font:300 clamp(24px,5.2vw,38px)/1.25 var(--serif);color:var(--brass-l);margin:20px 0 0}
+.hero .lead{margin-top:22px}
+
+.optic{position:relative;justify-self:center;width:min(100%,460px)}
+.frame{position:relative;margin:0}
+.stage{position:relative;overflow:hidden;aspect-ratio:600/780;background:#1d1a18;touch-action:pan-y;cursor:crosshair;--r:84px;--lx:52%;--ly:25%}
+.stage>img{width:100%;height:100%;object-fit:cover;transform:translateY(var(--par,0px)) scale(1.06)}
+.stage::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 60%,rgba(15,14,13,.6));pointer-events:none}
+.view{position:absolute;inset:0;clip-path:circle(calc(var(--r) - 2px) at var(--lx) var(--ly));pointer-events:none;z-index:2}
+.zoom{position:absolute;inset:0;transform:scale(1.45);transform-origin:var(--lx) var(--ly)}
+.zoom img{width:100%;height:100%;object-fit:cover;filter:grayscale(1) contrast(1.12) brightness(1.15);transform:translateY(var(--par,0px)) scale(1.06)}
+.zoom svg{position:absolute;inset:0;width:100%;height:100%}
+.zoom .a{fill:none;stroke:var(--brass-l);stroke-width:1.3;vector-effect:non-scaling-stroke}
+.zoom text{fill:var(--brass-l);font:500 3.4px var(--sans);letter-spacing:.1px}
+.loupe{position:absolute;left:var(--lx);top:var(--ly);width:calc(var(--r)*2);height:calc(var(--r)*2);transform:translate(-50%,-50%);border-radius:50%;z-index:3;touch-action:none;cursor:grab;
+  box-shadow:0 0 0 1.5px var(--brass-l),0 0 0 7px rgba(15,14,13,.35),0 0 0 8px rgba(201,168,110,.5),0 18px 40px rgba(0,0,0,.55)}
+.loupe::before{content:"";position:absolute;inset:-8px;border-radius:50%;
+  background:repeating-conic-gradient(from 0deg,rgba(201,168,110,.85) 0 .6deg,transparent .6deg 10deg);
+  -webkit-mask:radial-gradient(farthest-side,transparent calc(100% - 7px),#000 calc(100% - 7px));mask:radial-gradient(farthest-side,transparent calc(100% - 7px),#000 calc(100% - 7px))}
+.loupe::after{content:"";position:absolute;left:50%;top:50%;width:14px;height:14px;margin:-7px 0 0 -7px;
+  background:linear-gradient(var(--brass-l),var(--brass-l)) center/1px 100% no-repeat,linear-gradient(var(--brass-l),var(--brass-l)) center/100% 1px no-repeat;opacity:.8}
+.frame figcaption{display:flex;justify-content:space-between;gap:16px;margin-top:14px;font:400 12px/1.4 var(--mono);letter-spacing:.06em;color:var(--text-d2)}
+.readings{margin-top:26px;border-top:1px solid var(--rule-d)}
+.rd{display:grid;grid-template-columns:44px 1fr;gap:4px 12px;padding:15px 0;border-bottom:1px solid var(--rule-d);opacity:.36;transition:opacity .5s}
+.rd.on{opacity:1}
+.rd b{font:300 26px/1 var(--serif);color:var(--brass-l);grid-row:span 2}
+.rd span{font:500 12px/1.2 var(--sans);letter-spacing:.18em;color:var(--brass-l)}
+.rd p{margin:0;font:400 16.5px/1.5 var(--sans);color:var(--text-d)}
+.maxim{margin:22px 0 0;font:300 21px/1.4 var(--serif);color:var(--ivory)}
+.maxim::before{content:"";display:block;width:28px;height:1px;background:var(--brass-l);margin-bottom:14px}
+
+/* ===== figures ===== */
+.figures{border-top:1px solid var(--rule-d);padding:0}
+.figures .wrap{display:grid;grid-template-columns:repeat(2,1fr)}
+.fig{padding:30px 0 30px;border-bottom:1px solid var(--rule-d)}
+.fig:nth-child(odd){padding-inline-end:16px;border-inline-end:1px solid var(--rule-d)}
+.fig:nth-child(even){padding-inline-start:20px}
+.fig .n{font:300 clamp(46px,10vw,84px)/1 var(--serif);color:var(--ivory)}
+.fig .n sup{font-size:.42em;color:var(--brass-l);vertical-align:.9em;margin-inline-start:4px}
+.fig .l{font:400 14.5px/1.45 var(--sans);color:var(--text-d2);margin-top:10px}
+.fig .n.word{font-size:clamp(26px,5.4vw,40px);line-height:1.15;padding-top:10px}
+
+/* ===== ledger ===== */
+.ledger-sec{padding:110px 0 120px}
+.ledger-head{max-width:760px}
+.ledger-head .lead{margin-top:24px}
+.statement{margin-top:64px;display:grid;gap:0}
+.st-cols{display:none}
+.row{position:relative;padding:34px 0 36px;border-top:1px solid var(--rule);display:grid;gap:14px}
+.row .idx{font:400 12px/1 var(--mono);color:var(--brass);letter-spacing:.1em}
+.row h3{font:500 clamp(25px,5vw,34px)/1.15 var(--serif)}
+.row h3 small{display:block;font:400 13px/1.4 var(--sans);letter-spacing:.16em;color:var(--text-2);margin-top:8px}
+.row .price{font:300 clamp(30px,6.8vw,46px)/1.05 var(--serif);color:var(--text)}
+.row .price.word{font-size:clamp(24px,5vw,32px)}
+.row .what{margin:0;color:var(--text-2);font-size:16px;line-height:1.7;max-width:34em}
+.row .lesson{margin:6px 0 0;font:500 clamp(19px,3.8vw,23px)/1.45 var(--serif);color:var(--crimson);display:flex;gap:12px}
+.row .lesson::before{content:"השיעור";flex:none;font:500 11.5px/2.3 var(--sans);letter-spacing:.2em;color:var(--brass)}
+.row .ph{margin:6px 0 0;overflow:hidden;aspect-ratio:16/10;background:var(--ivory-2)}
+.row .ph img{width:100%;height:100%;object-fit:cover;filter:grayscale(.35) contrast(1.05);transform:scale(1.08);transition:transform 1.6s var(--ease)}
+.row.in .ph img{transform:scale(1)}
+.js .row .ph{clip-path:inset(0 0 100% 0);transition:clip-path 1.3s var(--ease) .1s}
+.js .row.in .ph{clip-path:inset(0 0 0 0)}
+.total{border-top:3px double var(--text);padding:26px 0 0;display:grid;gap:10px}
+.total .k{font:500 12px/1 var(--sans);letter-spacing:.2em;color:var(--brass)}
+.total .v{font:300 clamp(30px,6.4vw,52px)/1.15 var(--serif)}
+.total .v b{font-weight:900}
+.ledger-foot{margin-top:40px}
+
+/* ===== method ring ===== */
+.method{padding:110px 0 120px;background:var(--ivory-2);position:relative}
+.method-head{max-width:760px}
+.method-head .lead{margin-top:24px}
+.method-body{margin-top:56px;display:grid;gap:0;position:relative}
+.ring-wrap{position:sticky;top:72px;z-index:2;background:var(--ivory-2);padding:14px 0 18px;border-bottom:1px solid var(--rule)}
+.ring{display:block;width:min(64vw,300px);height:auto;margin:0 auto;overflow:visible}
+.ring .track{fill:none;stroke:var(--rule);stroke-width:1}
+.ring .arc{fill:none;stroke:var(--brass);stroke-width:2;transition:stroke-dashoffset .9s var(--ease)}
+.ring .node circle{fill:var(--ivory-2);stroke:var(--stone);stroke-width:1;transition:fill .4s,stroke .4s,r .4s}
+.ring .node text{font:500 11px var(--sans);fill:var(--text-2);text-anchor:middle;dominant-baseline:central;transition:fill .4s}
+.ring .node.done circle{stroke:var(--brass)}
+.ring .node.on circle{fill:var(--ink);stroke:var(--ink);r:15}
+.ring .node.on text{fill:var(--ivory)}
+.ring .c-num{font:300 64px var(--serif);fill:var(--text);text-anchor:middle}
+.ring .c-t{font:500 17px var(--serif);fill:var(--text);text-anchor:middle}
+.ring .c-k{font:500 9px var(--sans);letter-spacing:2.5px;fill:var(--brass);text-anchor:middle}
+.stations{list-style:none;margin:0;padding:0}
+.station{display:grid;grid-template-columns:52px 1fr;gap:6px 14px;padding:26px 0;border-bottom:1px solid var(--rule);min-height:28vh;align-content:center;transition:opacity .5s}
+.js .station:not(.on){opacity:.32}
+.station .n{font:300 30px/1 var(--serif);color:var(--brass);grid-row:span 2}
+.station h3{font:500 clamp(23px,5vw,30px)/1.2 var(--serif)}
+.station p{margin:0;color:var(--text-2);font-size:16px}
+.method-foot{margin-top:46px;display:flex;flex-wrap:wrap;gap:18px 34px;align-items:center}
+
+/* ===== proof ===== */
+.proof{padding:110px 0 120px;position:relative;overflow:hidden}
+.proof::before{content:"";position:absolute;inset:0;background:radial-gradient(60% 50% at 90% 0%,rgba(169,133,77,.12),transparent 70%);pointer-events:none}
+.proof .wrap{position:relative;display:grid;gap:64px}
+.proof-head .lead{margin-top:22px}
+.phone{position:relative;width:min(80vw,320px);aspect-ratio:9/18.6;margin:0 auto;border-radius:44px;background:#070606;padding:11px;box-shadow:0 0 0 1px #3a352f,0 50px 90px -40px rgba(0,0,0,.95)}
+.screen{position:relative;height:100%;border-radius:34px;overflow:hidden;background:linear-gradient(170deg,#2b2621 0%,#15130f 60%,#0d0c0a 100%)}
+.island{position:absolute;top:10px;left:50%;width:92px;height:27px;margin-left:-46px;border-radius:20px;background:#000;z-index:3}
+.clock{text-align:center;padding-top:58px;color:#f4efe6}
+.clock .d{font:400 14px var(--sans);opacity:.8}
+.clock .t{font:200 70px/1.05 var(--sans);letter-spacing:-.02em}
+.notifs{position:absolute;inset-inline:10px;top:186px;display:grid;gap:9px}
+.nt{background:rgba(244,239,230,.9);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);color:#151311;border-radius:17px;padding:11px 13px;display:grid;grid-template-columns:32px 1fr;gap:1px 10px}
+.nt .ic{grid-row:span 2;width:32px;height:32px;border-radius:8px;background:#2a7d4f;display:grid;place-items:center}
+.nt .ic svg{width:18px;height:18px}
+.nt .who{display:flex;justify-content:space-between;font:600 13px/1.25 var(--sans)}
+.nt .who span{font-weight:400;color:#6f675e;font-size:11.5px}
+.nt p{margin:0;font:400 13.5px/1.4 var(--sans)}
+.js .nt{opacity:0;transform:translateY(-20px)}
+.js .nt.on{opacity:1;transform:none;transition:opacity .6s var(--ease),transform .8s var(--ease)}
+.phone-cap{text-align:center;font:400 12px/1.5 var(--mono);letter-spacing:.05em;color:var(--text-d2);margin-top:18px}
+.results{border-top:1px solid var(--rule-d)}
+.res{display:grid;grid-template-columns:1fr auto;gap:4px 16px;padding:20px 0;border-bottom:1px solid var(--rule-d);align-items:center}
+.res .who{font:500 20px/1.2 var(--serif);color:var(--ivory)}
+.res .what{grid-column:1;font:400 13.5px/1.4 var(--sans);color:var(--text-d2)}
+.res .nums{grid-row:1/3;grid-column:2;display:flex;align-items:baseline;gap:12px;direction:ltr}
+.res .b{position:relative;font:400 15px var(--mono);color:var(--text-d2)}
+.res .b::after{content:"";position:absolute;left:-3px;right:-3px;top:52%;height:1.5px;background:var(--crimson);transform-origin:left;transition:transform .8s var(--ease) var(--d,0s)}
+.js .results:not(.in) .res .b::after{transform:scaleX(0)}
+.res .ar{color:var(--brass-l);font:300 18px var(--serif)}
+.res .a{font:300 clamp(26px,5.6vw,36px)/1 var(--serif);color:var(--brass-l)}
+.results small{display:block;margin-top:18px;font:400 13px/1.6 var(--sans);color:var(--text-d2)}
+.proof .tlink{color:var(--ivory)}
+
+/* ===== doors ===== */
+.doors{padding:110px 0 100px}
+.doors-grid{margin-top:56px;border-top:1px solid var(--rule)}
+.door{display:grid;grid-template-columns:56px 1fr auto;gap:6px 16px;align-items:start;padding:30px 0;border-bottom:1px solid var(--rule);text-decoration:none;color:var(--text);position:relative;overflow:hidden}
+.door .n{font:300 30px/1 var(--serif);color:var(--brass);grid-row:span 2}
+.door h3{font:500 clamp(23px,4.8vw,32px)/1.25 var(--serif);transition:transform .5s var(--ease)}
+.door p{grid-column:2;margin:0;color:var(--text-2);font-size:16px}
+.door .go{grid-row:1/3;grid-column:3;align-self:center;font:300 28px var(--serif);transition:transform .5s var(--ease)}
+.door::before{content:"";position:absolute;inset:0;background:var(--ink);transform:scaleY(0);transform-origin:bottom;transition:transform .6s var(--ease);z-index:-1}
+.door:hover{color:var(--ivory)}.door:hover::before{transform:scaleY(1)}.door:hover p{color:var(--text-d2)}
+.door:hover .go{transform:translateX(-10px)}.door:hover h3{transform:translateX(-6px)}
+.door{z-index:0;padding-inline:0;transition:color .5s,padding .5s var(--ease)}
+.door:hover{padding-inline:18px}
+
+/* ===== close ===== */
+.close{padding:120px 0 120px;text-align:center}
+.drop{width:120px;height:150px;margin:0 auto 38px;display:block;overflow:visible}
+.drop .rip{fill:none;stroke:var(--brass-l);stroke-width:1;opacity:0;transform-box:fill-box;transform-origin:center;animation:rip 3.6s var(--ease) infinite}
+.drop .rip.r2{animation-delay:.35s}
+.drop .dr{fill:var(--brass-l);animation:fall 3.6s cubic-bezier(.5,0,.9,.5) infinite}
+@keyframes fall{0%{transform:translateY(-10px);opacity:0}12%{opacity:1}58%{transform:translateY(92px);opacity:1}60%,100%{transform:translateY(92px);opacity:0}}
+@keyframes rip{0%,58%{opacity:0;transform:scale(.15)}62%{opacity:.9}100%{opacity:0;transform:scale(1.7)}}
+.close .q{font:300 clamp(30px,6.4vw,58px)/1.3 var(--serif);max-width:17em;margin:0 auto;color:var(--ivory)}
+.close .by{margin-top:22px;font:500 12px/1 var(--sans);letter-spacing:.22em;color:var(--brass-l)}
+.close .ctas{justify-content:center;margin-top:46px}
+.close .tlink{color:var(--ivory)}
+
+footer{background:var(--char);color:var(--text-d2);padding:64px 0 40px;font-size:15px;border-top:1px solid var(--rule-d)}
+footer .wrap{display:grid;gap:34px}
+footer .nm{font:900 26px/1 var(--serif);color:var(--ivory)}
+footer nav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 22px}
+footer nav a{text-decoration:none}footer nav a:hover{color:var(--ivory)}
+footer .fine{font:400 12px/1.6 var(--mono);opacity:.7}
+
+/* ===== desktop ===== */
+@media (min-width:960px){
+  body{font-size:18.5px}
+  .nav{display:flex}.menu-btn{display:none}
+  .hero{padding:150px 0 100px;min-height:100vh}
+  .hero .wrap{grid-template-columns:1.05fr .95fr;align-items:center;gap:80px}
+  .optic{justify-self:end}
+  .figures .wrap{grid-template-columns:repeat(4,1fr)}
+  .fig,.fig:nth-child(odd),.fig:nth-child(even){padding:40px 28px 40px;border-bottom:0;border-inline-end:1px solid var(--rule-d)}
+  .fig:first-child{padding-inline-start:0}.fig:last-child{border-inline-end:0}
+  .statement{grid-template-columns:1fr;margin-top:80px}
+  .row{grid-template-columns:70px 1.1fr .8fr 1.3fr;gap:10px 36px;align-items:start;padding:40px 0}
+  .row .idx{padding-top:12px}
+  .row .ph{grid-column:2;grid-row:2;margin-top:18px}
+  .row .what{grid-column:4;grid-row:1}
+  .row .lesson{grid-column:4;grid-row:2;align-self:start}
+  .row .price{grid-column:3;grid-row:1}
+  .total{grid-template-columns:70px 1.1fr 2.1fr;gap:36px;align-items:baseline}
+  .total .k{grid-column:2}
+  .method-body{grid-template-columns:1fr 1fr;gap:80px;align-items:start}
+  .ring-wrap{order:2;top:110px;border:0;padding:0;background:transparent}
+  .ring{width:min(100%,440px)}
+  .station{min-height:34vh}
+  .proof .wrap{grid-template-columns:.9fr 1.1fr;align-items:start;gap:56px 90px}
+  .proof-head{grid-column:1/-1;max-width:760px}
+  .phone{margin:0;position:sticky;top:120px}
+  footer .wrap{grid-template-columns:1.2fr 2fr}
+  footer nav{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media (prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important}
+  .js .reveal-lines .ln>span,.js [data-up],.js .row .ph,.js .nt{opacity:1!important;transform:none!important;clip-path:none!important}
+  .js .rule{transform:none!important}.js .station{opacity:1!important}
+  .js .results .res .b::after{transform:none!important}
+}
+</style>
+</head>
+<body>
+
+<header class="top" id="top">
+  <div class="wrap">
+    <a class="brand" href="/"><i></i>עמית טובי</a>
+    <nav class="nav" aria-label="ניווט"><a href="/about/">הסיפור</a><a href="/businesses/">העסקים</a><a href="/prakti/">פרקטי</a><a href="/results/">תוצאות</a><a href="/lectures/">הרצאות</a><a href="/free/">תכנים בחינם</a></nav>
+    <span class="draft">טיוטה · לא באוויר</span>
+    <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="sheet"><span></span>תפריט</button>
+  </div>
+</header>
+<nav class="sheet" id="sheet" aria-label="ניווט ראשי">
+  <button class="sheet-close" id="menuClose">סגירה ×</button>
+  <a href="/about/">הסיפור</a><a href="/businesses/">העסקים</a><a href="/prakti/">פרקטי</a><a href="/results/">תוצאות</a><a href="/lectures/">הרצאות</a><a href="/free/">תכנים בחינם</a><a href="/articles/">מאמרים</a>
+</nav>
+
+<main>
+<!-- HERO -->
+<section class="hero dark" id="hero" aria-labelledby="h1">
+  <div class="wrap">
+    <div>
+      <p class="eyebrow" data-up>יזם · יועץ עסקי · מרצה</p>
+      <h1 class="display reveal-lines" id="h1"><span class="ln"><span style="--i:0">בגיל <b>6</b> כמעט</span></span><span class="ln"><span style="--i:1">לא ראיתי.</span></span></h1>
+      <p class="hero-sub" data-up style="--d:.35s">היום אני קורא אנשים, ועסקים.</p>
+      <p class="lead" data-up style="--d:.5s">מינוס 12 בעיניים, משקפיים שבורים והרבה הצקות. מאז הקמתי יותר מ-10 עסקים, ניהלתי יותר מ-150 עובדים, הפסדתי כסף אמיתי, ולמדתי לראות את מה שבעלי עסקים מפספסים.</p>
+      <div class="ctas" data-up style="--d:.65s">
+        <a class="btn" href="https://praktibusiness.com/contact">לפגישת אבחון ללא עלות <span class="arr">←</span></a>
+        <a class="tlink" href="/about/">הסיפור המלא</a>
+      </div>
+    </div>
+
+    <div class="optic" data-up style="--d:.3s">
+      <figure class="frame">
+        <div class="stage" id="stage">
+          <img src="img/hero-700.webp" srcset="img/hero-700.webp 700w, img/hero-1000.webp 1000w" sizes="(min-width:960px) 460px, 90vw" width="700" height="910" alt="עמית טובי, צילום סטודיו" fetchpriority="high">
+          <div class="view" aria-hidden="true"><div class="zoom">
+            <img src="img/hero-700.webp" srcset="img/hero-700.webp 700w, img/hero-1000.webp 1000w" sizes="(min-width:960px) 460px, 90vw" alt="">
+            <svg viewBox="0 0 100 130" preserveAspectRatio="none">
+              <circle class="a" cx="52" cy="31" r="17"/>
+              <path class="a" d="M52 12 V9 M52 50 V53 M33 31 H30 M71 31 H74"/>
+              <path class="a" d="M44 24.6 L49.5 24.2 M55 24.2 L60.5 24.6"/>
+              <text x="73" y="20">01</text>
+              <circle class="a" cx="23" cy="83" r="8"/>
+              <path class="a" d="M23 75 V71 M15 83 H12"/>
+              <text x="10" y="71">02</text>
+              <path class="a" d="M24 108 V111 H70 V108"/>
+              <path class="a" d="M47 111 V115"/>
+              <text x="44.5" y="119.5">03</text>
+            </svg>
+          </div></div>
+          <div class="loupe" id="loupe" role="button" tabindex="0" aria-label="עדשה. אפשר להזיז אותה עם החצים במקלדת"></div>
+        </div>
+        <figcaption><span>קריאה של שפת גוף</span><span>Master Profiler</span></figcaption>
+      </figure>
+      <div class="readings" aria-live="polite">
+        <div class="rd on" data-k="face"><b>01</b><span>פנים</span><p>מבט ישיר, גבות רגועות.</p></div>
+        <div class="rd" data-k="hands"><b>02</b><span>ידיים</span><p>אצבעות רפויות, לא אגרוף.</p></div>
+        <div class="rd" data-k="arms"><b>03</b><span>תנוחה</span><p>ידיים שלובות. "סגור"? לא בהכרח. אולי פשוט נוח לו.</p></div>
+      </div>
+      <p class="maxim">סימן אחד הוא לא סיפור. מחפשים שלושה.</p>
+    </div>
+  </div>
+</section>
+
+<!-- FIGURES -->
+<section class="figures dark" aria-label="במספרים">
+  <div class="wrap">
+    <div class="fig" data-up><div class="n num"><span data-count="10">10</span><sup>+</sup></div><div class="l">עסקים שהקמתי, ניהלתי או הייתי שותף בהם</div></div>
+    <div class="fig" data-up style="--d:.1s"><div class="n num"><span data-count="150">150</span><sup>+</sup></div><div class="l">עובדים לאורך הדרך</div></div>
+    <div class="fig" data-up style="--d:.2s"><div class="n num"><span data-count="500">500</span><sup>+</sup></div><div class="l">בעלי עסקים שליוויתי</div></div>
+    <div class="fig" data-up style="--d:.3s"><div class="n word">Master Profiler</div><div class="l">הסמכה מאיתן שגב בשפת גוף ותווי פנים</div></div>
+  </div>
+</section>
+
+<!-- LEDGER -->
+<section class="ledger-sec" aria-labelledby="h-ledger">
+  <div class="wrap">
+    <div class="ledger-head">
+      <p class="eyebrow" data-up>דוח הטעויות</p>
+      <h2 class="title reveal-lines" id="h-ledger"><span class="ln"><span>כל טעות</span></span><span class="ln"><span style="--i:1"><b>עלתה לי כסף.</b></span></span></h2>
+      <p class="lead" data-up>לא כל עסק שלי הצליח. חלק עלו לי הרבה מאוד. מכל אחד יצא שיעור אחד, ואת השיעורים האלה אני מלמד היום.</p>
+    </div>
+    <div class="statement">
+      <article class="row" data-in>
+        <span class="idx">01</span>
+        <h3>הגלידרייה<small>העסק הגדול הראשון, אחרי השחרור</small></h3>
+        <div class="price num">כ-400 אלף ₪</div>
+        <p class="what">השקעה מהלוואות, מההורים ומהכסף שלי, ועוד 150 עד 200 אלף ש״ח הפסדים. 14 עד 16 שעות ביום, כולל חגים. העסק לא שרד את הקורונה.</p>
+        <p class="lesson">לעבוד קשה לא אומר להרוויח יותר.</p>
+        <figure class="ph"><img src="img/biz-gelato.webp" alt="הגלידרייה" loading="lazy" width="760" height="507"></figure>
+      </article>
+      <article class="row" data-in>
+        <span class="idx">02</span>
+        <h3>שותפויות<small>שותף אחד, ועוד כמה</small></h3>
+        <div class="price word">כסף ואמון</div>
+        <p class="what">שותף אחד לקח כסף, והוצאתי אותו מהר. בשותפויות אחרות הרגשתי שאני סוחב לבד.</p>
+        <p class="lesson">שותפות זה לחלק עומס, לא רק מניות.</p>
+      </article>
+      <article class="row" data-in>
+        <span class="idx">03</span>
+        <h3>לוצ׳נה, מעלה אדומים<small>מסעדה ואולם אירועים כשר</small></h3>
+        <div class="price num">כמעט 2 מיליון ₪</div>
+        <p class="what">4.5 כוכבים ב-1,604 ביקורות בגוגל, ובכל זאת נמכרה בכמה מאות אלפים.</p>
+        <p class="lesson">מחזור זה אגו. רווח הוא עסק.</p>
+        <figure class="ph"><img src="img/biz-luciana.webp" alt="לוצ׳נה, מעלה אדומים" loading="lazy" width="760" height="507"></figure>
+      </article>
+      <article class="row" data-in>
+        <span class="idx">04</span>
+        <h3>"האם אני בכלל בעל עסק?"<small>2020</small></h3>
+        <div class="price word">משבר זהות</div>
+        <p class="what">התחלתי לייעץ, ופתאום הרגשתי פרילנסר: כל עוד אני עובד יש הכנסה, וכשאני עוצר הכול עוצר.</p>
+        <p class="lesson">אם אתה העובד הכי טוב בעסק שלך, אין לך עסק. יש לך משרה.</p>
+      </article>
+      <div class="total" data-in>
+        <span class="k">סיכום</span>
+        <div class="v">10+ עסקים. 150+ עובדים. <b>תמורה: שיטה.</b></div>
+      </div>
+    </div>
+    <p class="ledger-foot" data-up><a class="tlink" href="/businesses/">כל העסקים, ומה למדתי מכל אחד</a></p>
+  </div>
+</section>
+
+<!-- METHOD -->
+<section class="method" aria-labelledby="h-method">
+  <div class="wrap">
+    <div class="method-head">
+      <p class="eyebrow" data-up>שיטת 360° · פרקטי ייעוץ עסקי</p>
+      <h2 class="title reveal-lines" id="h-method"><span class="ln"><span>תשע תחנות.</span></span><span class="ln"><span style="--i:1"><b>עסק שעובד גם בלעדיך.</b></span></span></h2>
+      <p class="lead" data-up>את פרקטי הקמתי עם דור שלום ועומר וסרמן, לבעלי עסקי שירות. תשעה חלקים שעובדים יחד. כשאחד חסר, מרגישים את זה בכסף.</p>
+    </div>
+    <div class="method-body">
+      <div class="ring-wrap" aria-hidden="true">
+        <svg class="ring" id="ring" viewBox="0 0 400 400"></svg>
+      </div>
+      <ol class="stations" id="stations">
+        <li class="station"><span class="n">01</span><h3>לקוח אידיאלי</h3><p>למי בדיוק אתה מוכר</p></li>
+        <li class="station"><span class="n">02</span><h3>בעיה ספציפית</h3><p>מה כואב לו, וכמה זה עולה לו</p></li>
+        <li class="station"><span class="n">03</span><h3>נוכחות שיווקית</h3><p>איפה הוא פוגש אותך</p></li>
+        <li class="station"><span class="n">04</span><h3>מוצר כניסה</h3><p>הצעד הראשון, בלי סיכון</p></li>
+        <li class="station"><span class="n">05</span><h3>טיפוח</h3><p>קשר עד שהוא מוכן</p></li>
+        <li class="station"><span class="n">06</span><h3>מכירה</h3><p>שיחה שבנויה משאלות</p></li>
+        <li class="station"><span class="n">07</span><h3>שירות</h3><p>שהלקוח יישאר</p></li>
+        <li class="station"><span class="n">08</span><h3>פיתוח</h3><p>תמחור, חבילות, גיוס ורווחיות</p></li>
+        <li class="station"><span class="n">09</span><h3>הפניות</h3><p>לקוחות שמביאים לקוחות</p></li>
+      </ol>
+    </div>
+    <div class="method-foot" data-up>
+      <a class="btn solid" href="https://praktibusiness.com/contact">לבדוק איזו תחנה חסרה אצלך <span class="arr">←</span></a>
+      <a class="tlink" href="/prakti/">איך זה עובד בפרקטי</a>
+    </div>
+  </div>
+</section>
+
+<!-- PROOF -->
+<section class="proof dark" aria-labelledby="h-proof">
+  <div class="wrap">
+    <div class="proof-head">
+      <p class="eyebrow" data-up>תוצאות</p>
+      <h2 class="title reveal-lines" id="h-proof"><span class="ln"><span>ההודעות שאני</span></span><span class="ln"><span style="--i:1"><b>הכי אוהב לקבל.</b></span></span></h2>
+      <p class="lead" data-up>בעלי עסקים ומשתתפי קורס, במילים שלהם, ומה קרה להכנסה.</p>
+    </div>
+    <div>
+      <div class="phone" id="phone" aria-label="הודעות מלקוחות">
+        <div class="screen">
+          <span class="island"></span>
+          <div class="clock"><div class="d">יום ראשון</div><div class="t">08:30</div></div>
+          <div class="notifs">
+            <div class="nt"><span class="ic"><svg viewBox="0 0 24 24" fill="#fff"><path d="M12 3C6.5 3 2 6.9 2 11.6c0 2.4 1.2 4.6 3.1 6.1L4.4 21l3.6-1.8c1.2.4 2.6.6 4 .6 5.5 0 10-3.9 10-8.6S17.5 3 12 3z"/></svg></span><div class="who">הילה ברטוב<span>עכשיו</span></div><p>51,500 שקל נכנס בחודש אפריל... תקרת זכוכית ראשונה נשברה.</p></div>
+            <div class="nt"><span class="ic"><svg viewBox="0 0 24 24" fill="#fff"><path d="M12 3C6.5 3 2 6.9 2 11.6c0 2.4 1.2 4.6 3.1 6.1L4.4 21l3.6-1.8c1.2.4 2.6.6 4 .6 5.5 0 10-3.9 10-8.6S17.5 3 12 3z"/></svg></span><div class="who">צ׳לי ק., מאפרת<span>עכשיו</span></div><p>4 לידים ו-2 סגירות רק מהיום.</p></div>
+            <div class="nt"><span class="ic"><svg viewBox="0 0 24 24" fill="#fff"><path d="M12 3C6.5 3 2 6.9 2 11.6c0 2.4 1.2 4.6 3.1 6.1L4.4 21l3.6-1.8c1.2.4 2.6.6 4 .6 5.5 0 10-3.9 10-8.6S17.5 3 12 3z"/></svg></span><div class="who">צ׳לי ק., מאפרת<span>עכשיו</span></div><p>ליד שלישי להיום, אני בהלם. אני מקבלת ליד בשבועיים בדרך כלל.</p></div>
+          </div>
+        </div>
+      </div>
+      <p class="phone-cap">ציטוטים מהודעות שקיבלתי</p>
+    </div>
+    <div class="results" data-in>
+      <div class="res"><span class="who">עמית רוזנבלום</span><span class="what">כושר ותזונה · 8 עד 12 חודשים</span><span class="nums"><span class="b" style="--d:.1s">0-5K</span><span class="ar">→</span><span class="a">~200K</span></span></div>
+      <div class="res"><span class="who">ניתאי נקל</span><span class="what">סוכנות דיגיטל ווידאו · 6 עד 10 חודשים</span><span class="nums"><span class="b" style="--d:.2s">15-25K</span><span class="ar">→</span><span class="a">~250K</span></span></div>
+      <div class="res"><span class="who">חן מלכיאלי</span><span class="what">אירוח אסייתי כשר · 113K בחודש אחד</span><span class="nums"><span class="b" style="--d:.3s">15-25K</span><span class="ar">→</span><span class="a">90K+</span></span></div>
+      <div class="res"><span class="who">הילה ברטוב</span><span class="what">ניהול סושיאל למאמני כושר</span><span class="nums"><span class="b" style="--d:.4s">~6K</span><span class="ar">→</span><span class="a">51.5K</span></span></div>
+      <div class="res"><span class="who">אבי לין</span><span class="what">תכנון פיננסי למשפחות · שיא באפריל 2026</span><span class="nums"><span class="b" style="--d:.5s">1,200</span><span class="ar">→</span><span class="a">45,100</span></span></div>
+      <div class="res"><span class="who">רועי אהרוני</span><span class="what">כושר ותזונה · 2 עד 3 חודשים</span><span class="nums"><span class="b" style="--d:.6s">15-25K</span><span class="ar">→</span><span class="a">50K+</span></span></div>
+      <small>הכנסה חודשית בש״ח, לפני ואחרי, כמו שהלקוחות דיווחו. זו לא הבטחה: כל עסק ועבודה שלו.</small>
+      <p style="margin:26px 0 0"><a class="tlink" href="/results/">כל התוצאות</a></p>
+    </div>
+  </div>
+</section>
+
+<!-- DOORS -->
+<section class="doors" aria-labelledby="h-doors">
+  <div class="wrap">
+    <p class="eyebrow" data-up>איך אפשר לעבוד יחד</p>
+    <h2 class="title reveal-lines" id="h-doors"><span class="ln"><span>מה מביא אותך <b>לכאן?</b></span></span></h2>
+    <div class="doors-grid">
+      <a class="door" href="/prakti/" data-up><span class="n">01</span><h3>יש לי עסק שירות ואני רוצה לגדול</h3><p>מ-5 עד 35 אלף ש״ח בחודש ל-50, 80 ו-100 אלף ומעלה. עם שיטה, לא עם עוד שעות.</p><span class="go" aria-hidden="true">←</span></a>
+      <a class="door" href="/lectures/" data-up style="--d:.1s"><span class="n">02</span><h3>אני מחפש מרצה לארגון או לאירוע</h3><p>יזמות, מכירות, פסיכולוגיה צרכנית, שפת גוף וניהול עובדים. מהשטח, לא מהספרים.</p><span class="go" aria-hidden="true">←</span></a>
+      <a class="door" href="/free/" data-up style="--d:.2s"><span class="n">03</span><h3>אני רוצה ללמוד בחינם</h3><p>מאמרים, סרטונים, חוברות עבודה וסיכומי שיעורים. בלי הרשמה.</p><span class="go" aria-hidden="true">←</span></a>
+    </div>
+  </div>
+</section>
+
+<!-- CLOSE -->
+<section class="close dark" aria-labelledby="h-close">
+  <div class="wrap">
+    <svg class="drop" viewBox="0 0 120 150" aria-hidden="true">
+      <path class="dr" d="M60 8 C60 8 53 19 53 24 C53 28.5 56.2 31 60 31 C63.8 31 67 28.5 67 24 C67 19 60 8 60 8 Z"/>
+      <ellipse class="rip" cx="60" cy="124" rx="34" ry="7"/><ellipse class="rip r2" cx="60" cy="124" rx="22" ry="4.5"/>
+      <path d="M8 124 H112" stroke="rgba(201,168,110,.35)" stroke-width="1"/>
+    </svg>
+    <h2 class="sr-only" id="h-close">התמדה</h2>
+    <p class="q reveal-lines"><span class="ln"><span>"אין הטיפה חוצבת בסלע מכוח עוצמתה,</span></span><span class="ln"><span style="--i:1">אלא מכוח התמדתה."</span></span></p>
+    <p class="by" data-up>המשפט שאני חוזר אליו</p>
+    <div class="ctas" data-up>
+      <a class="btn" href="https://praktibusiness.com/contact">לפגישת אבחון ללא עלות <span class="arr">←</span></a>
+      <a class="tlink" href="https://www.instagram.com/amit_tobi_/" rel="me">באינסטגרם</a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div><div class="nm">עמית טובי</div><p>יזם, יועץ עסקי ומרצה. מייסד־שותף בפרקטי ייעוץ עסקי.</p><p class="fine">טיוטת עיצוב פנימית. הדף לא נכנס לגוגל.</p></div>
+    <nav aria-label="קישורים">
+      <a href="/about/">הסיפור</a><a href="/businesses/">העסקים</a><a href="/prakti/">פרקטי</a>
+      <a href="/results/">תוצאות</a><a href="/reviews/">המלצות</a><a href="/lectures/">הרצאות</a>
+      <a href="/free/">תכנים בחינם</a><a href="/articles/">מאמרים</a><a href="/videos/">סרטונים</a>
+      <a href="/course/">קורס היזמות</a><a href="/press/">ערכת מדיה</a><a href="/faq/">שאלות נפוצות</a>
+      <a href="https://www.instagram.com/amit_tobi_/" rel="me">אינסטגרם</a><a href="/en/">English</a>
+    </nav>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var d=document,html=d.documentElement;html.classList.add('js');
+  var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* reveal */
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{rootMargin:'0px 0px -10% 0px'});
+  d.querySelectorAll('[data-up],[data-in],.reveal-lines,.rule').forEach(function(el){io.observe(el)});
+
+  /* header state */
+  var top=d.getElementById('top'),hero=d.getElementById('hero');
+  function hdr(){var y=scrollY;top.classList.toggle('scrolled',y>20);
+    var lightZone=false;d.querySelectorAll('main>section:not(.dark)').forEach(function(s){var r=s.getBoundingClientRect();if(r.top<=36&&r.bottom>36)lightZone=true});top.classList.toggle('light',lightZone)}
+  var sheet=d.getElementById('sheet'),mb=d.getElementById('menuBtn');
+  mb.onclick=function(){sheet.classList.add('open');mb.setAttribute('aria-expanded','true');d.getElementById('menuClose').focus()};
+  d.getElementById('menuClose').onclick=function(){sheet.classList.remove('open');mb.setAttribute('aria-expanded','false');mb.focus()};
+
+  /* counters */
+  var cio=new IntersectionObserver(function(es){es.forEach(function(e){if(!e.isIntersecting)return;cio.unobserve(e.target);if(reduce)return;var el=e.target,to=+el.dataset.count,t0=performance.now();
+    (function st(t){var p=Math.min(1,(t-t0)/1600),v=Math.round(to*(1-Math.pow(1-p,4)));el.textContent=v;if(p<1)requestAnimationFrame(st)})(t0)})},{threshold:.6});
+  d.querySelectorAll('[data-count]').forEach(function(el){if(!reduce)el.textContent='0';cio.observe(el)});
+
+  /* ---------- loupe ---------- */
+  var stage=d.getElementById('stage'),loupe=d.getElementById('loupe'),rds=d.querySelectorAll('.rd');
+  var T={face:[52,25],hands:[23,64],arms:[47,75]},order=['face','hands','arms'],pos={x:52,y:25},active='face',touched=0,raf=0;
+  function size(){stage.style.setProperty('--r',Math.round(stage.clientWidth*.24)+'px')}
+  function place(){stage.style.setProperty('--lx',pos.x+'%');stage.style.setProperty('--ly',pos.y+'%');
+    var best=null,bd=99;for(var k in T){var dx=T[k][0]-pos.x,dy=(T[k][1]-pos.y)*1.3,dd=Math.sqrt(dx*dx+dy*dy);if(dd<bd){bd=dd;best=k}}
+    var k2=bd<20?best:null;if(k2!==active){active=k2;rds.forEach(function(r){r.classList.toggle('on',r.dataset.k===k2)})}}
+  function tween(to,ms,cb){var fx=pos.x,fy=pos.y,t0=performance.now();cancelAnimationFrame(raf);
+    (function step(t){var p=Math.min(1,(t-t0)/ms),e=p<.5?4*p*p*p:1-Math.pow(-2*p+2,3)/2;pos.x=fx+(to[0]-fx)*e;pos.y=fy+(to[1]-fy)*e;place();if(p<1)raf=requestAnimationFrame(step);else if(cb)cb()})(t0)}
+  size();place();addEventListener('resize',size);
+  var ti=0,tt=0;function tour(){if(reduce)return;clearTimeout(tt);tt=setTimeout(function(){if(Date.now()-touched<6000){tour();return}ti=(ti+1)%order.length;tween(T[order[ti]],1500,tour)},3000)}
+  var hs=new IntersectionObserver(function(es){if(es[0].isIntersecting){tour();hs.disconnect()}});hs.observe(stage);
+  function pct(ev){var r=stage.getBoundingClientRect();return[Math.max(8,Math.min(92,(ev.clientX-r.left)/r.width*100)),Math.max(8,Math.min(92,(ev.clientY-r.top)/r.height*100))]}
+  var drag=false;
+  loupe.addEventListener('pointerdown',function(ev){drag=true;touched=Date.now();cancelAnimationFrame(raf);loupe.setPointerCapture(ev.pointerId);ev.preventDefault()});
+  loupe.addEventListener('pointermove',function(ev){if(!drag)return;touched=Date.now();var p=pct(ev);pos.x=p[0];pos.y=p[1];place()});
+  loupe.addEventListener('pointerup',function(){drag=false;touched=Date.now()});
+  stage.addEventListener('click',function(ev){if(ev.target===loupe)return;touched=Date.now();tween(pct(ev),650)});
+  loupe.addEventListener('keydown',function(ev){var m={ArrowLeft:[-4,0],ArrowRight:[4,0],ArrowUp:[0,-4],ArrowDown:[0,4]}[ev.key];if(!m)return;ev.preventDefault();touched=Date.now();pos.x=Math.max(8,Math.min(92,pos.x+m[0]));pos.y=Math.max(8,Math.min(92,pos.y+m[1]));place()});
+
+  /* ---------- ring ---------- */
+  var ring=d.getElementById('ring'),sts=[].slice.call(d.querySelectorAll('.station')),NS='http://www.w3.org/2000/svg',N=sts.length,R=150,C=2*Math.PI*R;
+  function el(n,a){var e=d.createElementNS(NS,n);for(var k in a)e.setAttribute(k,a[k]);return e}
+  ring.appendChild(el('circle',{class:'track',cx:200,cy:200,r:R}));
+  var arc=el('circle',{class:'arc',cx:200,cy:200,r:R,transform:'rotate(-90 200 200)','stroke-dasharray':C,'stroke-dashoffset':C});ring.appendChild(arc);
+  var nodes=[];for(var i=0;i<N;i++){var a=(-90+i*360/N)*Math.PI/180,g=el('g',{class:'node'});g.appendChild(el('circle',{cx:200+R*Math.cos(a),cy:200+R*Math.sin(a),r:12}));var t=el('text',{x:200+R*Math.cos(a),y:200+R*Math.sin(a)});t.textContent=i+1;g.appendChild(t);ring.appendChild(g);nodes.push(g)}
+  var ck=el('text',{class:'c-k',x:200,y:150});ck.textContent='תחנה';ring.appendChild(ck);
+  var cn=el('text',{class:'c-num',x:200,y:215});ring.appendChild(cn);
+  var ct=el('text',{class:'c-t',x:200,y:256});ring.appendChild(ct);
+  var cur=-1;function setActive(k){if(k===cur)return;cur=k;
+    nodes.forEach(function(n,i){n.classList.toggle('on',i===k);n.classList.toggle('done',i<k)});
+    sts.forEach(function(s,i){s.classList.toggle('on',i===k)});
+    arc.setAttribute('stroke-dashoffset',C*(1-(k)/N));
+    cn.textContent=('0'+(k+1)).slice(-2);ct.textContent=sts[k].querySelector('h3').textContent}
+  setActive(0);
+  if(reduce){sts.forEach(function(s){s.classList.add('on')})}
+  function ringScroll(){if(reduce)return;var wrap=d.querySelector('.ring-wrap'),wb=wrap.getBoundingClientRect(),desk=innerWidth>=960;
+    var probe=desk?innerHeight*.5:wb.bottom+(innerHeight-wb.bottom)*.4,best=0,bd=1e9;
+    sts.forEach(function(s,i){var r=s.getBoundingClientRect(),c=r.top+r.height/2,dd=Math.abs(c-probe);if(dd<bd){bd=dd;best=i}});setActive(best)}
+
+  /* ---------- parallax hero ---------- */
+  var imgs=[].slice.call(stage.querySelectorAll('img'));
+  function par(){if(reduce)return;var r=stage.getBoundingClientRect();if(r.bottom<0||r.top>innerHeight)return;var v=(r.top+r.height/2-innerHeight/2)*-.06;stage.style.setProperty('--par',v.toFixed(1)+'px')}
+
+  /* ---------- phone ---------- */
+  var nts=d.querySelectorAll('.nt');
+  if(reduce)nts.forEach(function(n){n.classList.add('on')});
+  else{var pio=new IntersectionObserver(function(es){if(!es[0].isIntersecting)return;pio.disconnect();var i=0;(function nx(){if(i>=nts.length)return;nts[i++].classList.add('on');setTimeout(nx,1300)})()},{threshold:.4});pio.observe(d.getElementById('phone'))}
+
+  function onScroll(){hdr();ringScroll();par()}
+  addEventListener('scroll',function(){requestAnimationFrame(onScroll)},{passive:true});
+  addEventListener('resize',onScroll);onScroll();
+})();
+</script>
+</body>
+</html>

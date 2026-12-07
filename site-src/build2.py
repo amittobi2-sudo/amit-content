@@ -331,5 +331,5 @@ import shutil
 os.makedirs(OUT+"/img", exist_ok=True)
 for f in os.listdir(G+"/img"): shutil.copy(G+"/img/"+f, OUT+"/img/"+f)
 open(OUT+"/v2.css","w",encoding="utf-8").write(open(G+"/v2/v2.css",encoding="utf-8").read()+open(G+"/v2/inner.css",encoding="utf-8").read())
-shutil.copytree(G+"/downloads", OUT+"/downloads", dirs_exist_ok=True); shutil.copytree(G+"/v3", OUT+"/preview-v3", dirs_exist_ok=True)  # design draft, noindex; shutil.copy(G+"/v2/v2.js", OUT+"/v2.js"); shutil.copy(G+"/v2/v2-fx.js", OUT+"/v2-fx.js")
+shutil.copytree(G+"/downloads", OUT+"/downloads", dirs_exist_ok=True); shutil.copytree(G+"/v3", OUT+"/preview-v3", dirs_exist_ok=True); shutil.copytree(G+"/v4", OUT+"/preview-v4", dirs_exist_ok=True)  # design draft, noindex; shutil.copy(G+"/v2/v2.js", OUT+"/v2.js"); shutil.copy(G+"/v2/v2-fx.js", OUT+"/v2-fx.js")
 print("v2 assets written")
